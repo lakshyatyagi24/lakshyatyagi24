@@ -1,33 +1,41 @@
-name: Refresh public GitHub signal
+name: Refresh the Pune skyline
 on:
   schedule:
     - cron: '23 4 * * *'
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/mission-control.yml
+      - scripts/refresh.mjs
+      - scripts/skyline.mjs
 permissions:
   contents: write
+  issues: read
 concurrency:
-  group: mission-control-signal
+  group: profile-skyline
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.repository == 'lakshyatyagi24/lakshyatyagi24' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/master'
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: true
-      - name: Generate public-only telemetry
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check public-data filtering, artwork, and puzzle logic
+        run: node --test scripts/studio.test.mjs
+      - name: Draw the skyline from public data
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/update_mission_control.py
-      - name: Commit genuine changes only
+        run: node scripts/refresh.mjs
+      - name: Save only changed outputs
         run: |
-          if git diff --quiet -- assets/mission/signal.svg; then
-            echo "No public metadata change."
+          git add -- README.md CITY.md assets/studio/pune.svg
+          if git diff --cached --quiet; then
+            echo "No change to the skyline."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/mission/signal.svg
-          git commit -m "chore: refresh public profile signal"
+          git commit -m "Refresh the public repo skyline and guest lights"
           git push

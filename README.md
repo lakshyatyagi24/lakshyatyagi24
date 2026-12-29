@@ -1,130 +1,136 @@
-<picture>
-  <img src="assets/mission/hero.svg" width="100%" alt="Lakshya Tyagi — Engineering leader, systems architect and product builder">
-</picture>
+<img src="assets/studio/after-hours.svg" width="100%" alt="Lakshya Tyagi at dusk in Pune. A little wheeled robot sits beside a computer with a clue on its screen.">
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/lakshyatyagi24/">LinkedIn</a> ·
-  <a href="https://dev.to/lakshyatyagi24">DEV</a> ·
-  <a href="https://x.com/LakshyaTyagi24">X</a> ·
-  <a href="https://github.com/lakshyatyagi24?tab=repositories">Repositories</a> ·
-  <a href="#the-incident-room">Play the incident challenge</a>
+  <a href="https://www.linkedin.com/in/lakshyatyagi24/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://dev.to/lakshyatyagi24">DEV</a> &nbsp;·&nbsp;
+  <a href="https://x.com/LakshyaTyagi24">X</a> &nbsp;·&nbsp;
+  <a href="#drive-my-first-robot">Play Coffee Run</a> &nbsp;·&nbsp;
+  <a href="#pune-after-hours">Light a lantern</a>
 </p>
 
-# I like making complicated things feel simple.
+I'm **Lakshya**, an engineering manager in Pune. In college I used a 4×4 keypad to tell a robot where to go. A few years later I was building voice agents you could talk to on the phone.
 
-I'm **Lakshya Tyagi**, an engineering leader and hands-on builder in India. My favourite problems sit where backend architecture, distributed systems, AI products and real business outcomes collide.
+These days I build AI tools for marketing teams. I still write backend code, and I like finding the one slow query that made everyone want another server.
 
-I went from wiring up robots in college to building fintech platforms, leading voice-AI engineering, and working on AI-powered marketing technology. I enjoy taking a fuzzy idea, finding its smallest useful version, and turning it into something people can actually use.
+**Pick a tape to open the code.**
 
-> **My engineering bias:** simple architecture first, evidence before optimisation, reliability by design, and automation wherever it saves people from repetitive work.
-
-## Mission control
-
-| Current focus | What I bring |
-| :--- | :--- |
-| AI-powered products and automation | Engineering leadership and hands-on delivery |
-| Distributed systems and system design | Node.js, TypeScript, Python and APIs |
-| Lean founder experiments | PostgreSQL, Redis, queues and observability |
-| Product growth and developer experience | Turning ideas into pragmatic, operable systems |
-
-<img src="assets/mission/architecture.svg" width="100%" alt="Clarify outcomes, design data and failure contracts, deliver safely, operate, then use evidence to improve the design">
-
-## The workbench
-
-Four things you can actually open. No hypothetical portfolio projects.
-
-| Project | What it explores |
-| :--- | :--- |
-| [**Voice Assistant Starter Kit**](https://github.com/lakshyatyagi24/voice-assistant-starter-kit) | A Python starting point for building voice-assistant experiences. |
-| [**CodeShare Analytics Backend**](https://github.com/lakshyatyagi24/am4-codeshare-analytics-backend) | A TypeScript analytics backend project. |
-| [**Keypad-controlled Robot**](https://github.com/lakshyatyagi24/Bot-using-Keypad) | The 2019 hardware project that got me building things beyond the screen. |
-| [**Traffic Control System**](https://github.com/lakshyatyagi24/Traffic-Control-System) | An early hands-on experiment in automated traffic control. |
-
-[Browse all public repositories ↗](https://github.com/lakshyatyagi24?tab=repositories)
-
-## The incident room
-
-<img src="assets/mission/incident.svg" width="100%" alt="Simulated incident: 4× traffic, rising queue depth and downstream HTTP 429 rate limits">
-
-**You're the on-call engineer.** An AI service takes 4× its usual traffic; latency spikes, queue depth grows and a downstream provider begins returning rate-limit errors. What do you do first?
+<p align="center">
+<a href="https://github.com/lakshyatyagi24/voice-assistant-starter-kit" title="A · Voice Assistant Starter Kit"><img src="assets/studio/voice.svg" width="32%" alt="Voice AI, Python"></a>
+<a href="https://github.com/lakshyatyagi24/Bot-using-Keypad" title="B · Keypad-controlled robot"><img src="assets/studio/keypad.svg" width="32%" alt="Keypad Bot, Arduino"></a>
+<a href="https://github.com/lakshyatyagi24/am4-codeshare-analytics-backend" title="C · CodeShare Analytics Backend"><img src="assets/studio/codeshare.svg" width="32%" alt="CodeShare, TypeScript"></a>
+</p>
 
 <details>
-<summary><strong>A · Double the worker count immediately</strong></summary>
+<summary><b>Liner notes</b> · What's on each tape?</summary>
 
-**Result: pressure multiplies.** More concurrency can saturate the same downstream dependency and amplify retries. Scale only after identifying the limiting resource and its capacity.
+- **[Voice AI](https://github.com/lakshyatyagi24/voice-assistant-starter-kit/tree/main/backend)** pairs speech recognition with a language model and speech synthesis. The interesting part is how long the caller has to wait for the first word.
+- **[Keypad Bot](https://github.com/lakshyatyagi24/Bot-using-Keypad/blob/master/BOT_KEYPAD.ino)** maps keys to two motors. One wheel keeps turning while the other stops. That's the trick behind a turn.
+- **[CodeShare](https://github.com/lakshyatyagi24/am4-codeshare-analytics-backend/tree/main/src)** is a look at the early pieces of a NestJS backend, including the data source, user entity and first migration.
 
-</details>
-<details>
-<summary><strong>B · Apply backpressure and inspect the bottleneck</strong></summary>
-
-**Result: the system stabilises.** Protect the dependency with bounded concurrency, respect rate-limit hints, queue or shed lower-priority work, and inspect traces and queue age. Restore capacity incrementally.
-
-</details>
-<details>
-<summary><strong>C · Retry every failed request as fast as possible</strong></summary>
-
-**Result: a retry storm.** Unbounded, synchronised retries compete with legitimate work. Use capped exponential backoff with jitter, retry budgets, deadlines and idempotency.
+**Bonus track** · My [traffic controller](https://github.com/lakshyatyagi24/Traffic-Control-System) used four ultrasonic sensors and four servos to decide which lane should move.
 
 </details>
 
 <details>
-<summary><strong>Bonus round · A cached value is stale after an update. What's your strategy?</strong></summary>
+<summary><b>Side B</b> · How I got here and how I lead</summary>
 
-Start with the required consistency guarantee. For cache-aside, write to the database, invalidate or version cache keys after commit, and use a bounded TTL as a safety net. If a customer must read their own write immediately, bypass the cache or validate the version on that path. A distributed lock is not a substitute for defining consistency.
+At **Synoriq**, I went from trainee to senior engineer building fintech and e-governance backends. At **LiaPlus AI**, I led a team taking a voice platform from design to launch. I later led engineering on messaging and AI agents at **Geta AI Labs**. Now I work on marketing technology and build small products on the side.
 
-</details>
+My usual tools are **Node.js, TypeScript, Python, PostgreSQL and Redis**. Before a team ships a change, I want us to know who owns it, what we'd see if it failed, and how we'd roll it back.
 
-[Submit your architecture decision or a better trade-off](https://github.com/lakshyatyagi24/lakshyatyagi24/issues/new?template=architecture-challenge.yml)
-
-## Terminal: explore my history
-
-<details open>
-<summary><strong><code>whoami</code></strong> — the short version</summary>
-
-Engineering manager by role; curious developer by habit. I like designing APIs, debugging bottlenecks, mentoring engineers, turning messy requirements into decisions, and shipping tools with a small team or on my own.
+<img src="assets/mission/architecture.svg" width="100%" alt="My design loop starts with the outcome, defines data and failure contracts, ships a small change, then feeds production evidence into the next design.">
 
 </details>
+
 <details>
-<summary><strong><code>git log --career</code></strong> — the longer version</summary>
+<summary><b>Take the on-call shift</b> · A two-minute system design challenge</summary>
 
-| Era | What changed |
-| :--- | :--- |
-| **2019** | Started putting college hardware and software projects on GitHub. |
-| **2021–2024 · Synoriq** | Grew from trainee into a senior software engineer, working on backend platforms in fintech and e-governance. |
-| **2024–2025 · LiaPlus AI** | Moved into technology leadership and helped take a real-time voice platform from design to launch. |
-| **2025–2026 · Geta AI Labs** | Led engineering across AI-powered communication and agent platforms. |
-| **Now** | Building at the intersection of AI, product engineering, marketing technology and automation. |
+A voice service gets four times its usual traffic. The queue keeps growing, and the speech provider is returning HTTP 429. What do you try first?
 
-</details>
+<img src="assets/mission/incident.svg" width="100%" alt="Simulated traffic spike, rising queue depth and downstream rate limits.">
+
 <details>
-<summary><strong><code>cat /etc/engineering-values</code></strong> — decisions I optimise for</summary>
+<summary>Double the worker count</summary>
 
-- **Reliability:** SLOs, safe deploys, rollback paths and useful alerts.
-- **Clarity:** explicit data ownership, contracts, trade-offs and small PRs.
-- **Performance:** profile before tuning, remove waste, measure end-to-end.
-- **Teams:** context over control, honest feedback and sustainable ownership.
-- **Products:** make the workflow easier, not just the technology fancier.
+Every new worker calls the same rate-limited provider. Check the provider's quota and the age of the oldest queued request before adding concurrency.
 
 </details>
+
 <details>
-<summary><strong><code>ls ~/learning</code></strong> — what I'm exploring</summary>
+<summary>Limit concurrent calls and inspect the queue</summary>
 
-Distributed consensus · consistency models · event-driven systems · caching · rate limiting · cloud infrastructure · system observability · LLM/agent architecture · AI automation · solo-founder product strategy.
+I'd start here. Honour the provider's retry delay, pause background jobs, and reserve capacity for active calls. Watch queue age and time to first audio before increasing concurrency again.
 
 </details>
 
-## Public GitHub signal
+<details>
+<summary>Retry each failed call immediately</summary>
 
-<a href="https://github.com/lakshyatyagi24?tab=repositories">
-  <img src="assets/mission/signal.svg" width="100%" alt="Public repository summary, calculated from owned non-fork public repositories and their GitHub metadata">
-</a>
+Those retries consume capacity the next caller needs. Cap retries, add jitter, and drop work that's already past the caller's deadline.
 
-The signal card uses only publicly visible repository metadata. It refreshes through GitHub Actions; it intentionally does not report private work or manufacture activity. [See the updater](scripts/update_mission_control.py).
+</details>
 
-## Let's build something worth shipping.
+<details>
+<summary>Bonus round · What if a customer reads stale data after an update?</summary>
 
-I'm interested in conversations about backend architecture, performance, developer productivity, AI systems and the messy reality of moving products from an idea to production.
+First decide how fresh the read must be. If customers must immediately see their own changes, read from the primary or verify the version on that path. For less sensitive reads, invalidate the cache after commit and keep a bounded TTL as a fallback.
 
-[**Connect on LinkedIn**](https://www.linkedin.com/in/lakshyatyagi24/) · [**Ask a technical question**](https://github.com/lakshyatyagi24/lakshyatyagi24/issues/new?template=architecture-challenge.yml) · [**Sign the guestbook**](https://github.com/lakshyatyagi24/lakshyatyagi24/issues/new?template=guestbook.yml)
+</details>
 
-<sub>Made for real conversations, not a badge collection. Source and refresh logic live in this repository.</sub>
+[Share another approach](https://github.com/lakshyatyagi24/lakshyatyagi24/issues/new?title=%5BArchitecture%5D%20Voice%20queue%20incident&body=My%20first%20move%20would%20be%20)
+
+</details>
+
+## Drive my first robot
+
+<img src="assets/studio/coffee-board.svg" width="100%" alt="Coffee Run. Six columns A to F, rows 1 to 3 from the top. Start A3 facing right. Get to F1. Avoid D1, B2, F2 and D3.">
+
+The bot starts **facing right**. Get it to the cold coffee without hitting anything. Each `U` moves one square, `L` and `R` turn in place, and `S` stops. **Open a program to watch it run.**
+
+<details>
+<summary><kbd>1</kbd> &nbsp; <code>U U L U U R U U U S</code></summary>
+
+<img src="assets/studio/coffee-amber.svg" width="100%" alt="Tape jam. The bot turns right one row too late and drives into the cassette at D1.">
+
+You found my mixtape. Try turning right one square earlier.
+
+</details>
+
+<details>
+<summary><kbd>2</kbd> &nbsp; <code>U U L U R U U L U R U S</code></summary>
+
+<img src="assets/studio/coffee-violet.svg" width="100%" alt="Coffee secured. The bot takes the middle gap, turns north at E2, then turns right and stops on F1.">
+
+**Coffee secured.** Here's the [original robot demo from 2019](https://github.com/lakshyatyagi24/Bot-using-Keypad/blob/master/BOT_KEYPAD.mp4) and [the Arduino sketch that drove it](https://github.com/lakshyatyagi24/Bot-using-Keypad/blob/master/BOT_KEYPAD.ino).
+
+</details>
+
+<details>
+<summary><kbd>3</kbd> &nbsp; <code>U U L U R U U U L U S</code></summary>
+
+<img src="assets/studio/coffee-mint.svg" width="100%" alt="Fern ahead. The bot drives into the plant at F2 before its second left turn.">
+
+The plant gets the coffee. Turn left just before the last column.
+
+</details>
+
+<details>
+<summary>Need a hint?</summary>
+
+The computer in the banner gives away the answer every few seconds. If you prefer a still clue, take the gap between the cassette and the keyboard.
+
+</details>
+
+## Pune after hours
+
+<a href="CITY.md"><img src="assets/studio/pune.svg" width="100%" alt="A pixel-art Pune skyline at dusk. Each tower is one of my public projects. Open the city guide for the full list."></a>
+
+<!-- skyline:begin -->
+**52** repos  ·  **20** stars  ·  **31** forks
+<!-- skyline:end -->
+
+Each tower is a public repo, oldest on the left. Height comes from repo size, and the windows take their colour from the main language. [Find a building](CITY.md)
+
+[**Light a lantern**](https://github.com/lakshyatyagi24/lakshyatyagi24/issues/new?title=%5BGuestbook%5D%20Hello%20from%20the%20skyline&body=Hi%20Lakshya%21%20%0A%0A) by leaving a public guestbook note. The skyline refreshes daily. One open note per person counts, with up to 24 lanterns on screen.
+
+[Read the guestbook](https://github.com/lakshyatyagi24/lakshyatyagi24/issues?q=is%3Aissue%20is%3Aopen%20%22%5BGuestbook%5D%22%20in%3Atitle) &nbsp;·&nbsp; [Browse my repos](https://github.com/lakshyatyagi24?tab=repositories) &nbsp;·&nbsp; [How this profile works](PROFILE-DESIGN.md)

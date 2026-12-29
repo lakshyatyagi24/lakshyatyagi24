@@ -1,18 +1,15 @@
-name: Guestbook
-description: Leave a hello or a useful engineering idea.
+name: Light a lantern
+description: Leave a public note for the Pune skyline.
 title: "[Guestbook] "
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the [Guestbook] prefix in the title. One open entry per person counts towards the daily skyline. The artwork shows up to 24 lanterns. Close your note to opt out.
   - type: textarea
     id: message
     attributes:
-      label: A note from you
-      description: Share a greeting, a project you're learning from, or an idea.
+      label: Leave a note
+      description: Say hi or tell me about something you're building. This issue is public.
     validations:
       required: true
-  - type: checkboxes
-    id: public
-    attributes:
-      label: Public note
-      options:
-        - label: I understand this is a public issue and have not included confidential information.
-          required: true

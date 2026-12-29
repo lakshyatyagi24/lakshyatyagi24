@@ -1,10 +1,35 @@
-# Mission Control — design rationale
+# After Hours
 
-This is a distinct, original profile concept, not a copy of any developer's README, branding, illustrations, or code. The former profile remains in Git history and its original assets have not been removed.
+The robot on the desk is a pixel-art interpretation of my [2019 Arduino project](https://github.com/lakshyatyagi24/Bot-using-Keypad). The profile carries it from the desk to the second cassette and then onto the Coffee Run board.
 
-## Research
+## At the workbench
 
-19 live profile README sources were successfully inspected on 29 Dec 2026, across creative, dynamic, professional, and interactive categories. Selection began with the [Awesome GitHub Profile README directory](https://github.com/abhisheknaiidu/awesome-github-profile-readme). These are observed patterns, not endorsements or rankings.
+The banner combines an original AI-generated illustration with CSS animations for the night sky, the lamp, the bot and the computer. The CRT quietly shows a keypad sequence. The tape labels use outlined Caveat lettering and Barlow Condensed. Each cassette is a separate image inside a standard repository link.
+
+Coffee Run uses the commands from [the sketch](https://github.com/lakshyatyagi24/Bot-using-Keypad/blob/master/BOT_KEYPAD.ino), with one square per forward command and quarter turns for the puzzle. The three programs are simulated in [coffee-run.mjs](scripts/coffee-run.mjs). Each GitHub disclosure opens the corresponding SVG replay. All key outcomes are available as stills and text, including a clue for visitors who prefer reduced motion.
+
+## The city
+
+The [skyline index](CITY.md) lists the towers in the same order as the picture. [The renderer](scripts/skyline.mjs) draws them from real public repository metadata. [The refresh job](.github/workflows/mission-control.yml) runs on the default branch after installation, on relevant code changes, on request and daily at 04:23 UTC. It attempts a commit only when output changes. A failed request leaves the previously committed skyline intact.
+
+The guestbook uses public GitHub issues. Each distinct human account with an open issue starting with `[Guestbook]` contributes one lantern, up to 24 visible lights. The total includes all eligible visitors. Names, messages, issue numbers and account IDs never go into the artwork or generated files. Public notes are visible in the issue tracker. To leave the skyline, close your open guestbook notes.
+
+## Local development
+
+Use Node.js 20 or later. The scripts use only built-in modules.
+
+```sh
+node --test scripts/studio.test.mjs
+node scripts/coffee-run.mjs
+node scripts/refresh.mjs
+```
+
+The first command runs offline tests. The second regenerates the four puzzle scenes. The last reads public GitHub metadata and refreshes the skyline, index and totals. It accepts the standard `GITHUB_TOKEN` environment variable. Scheduled updates require Actions with read access to issues and permission to commit the generated files.
+
+## Inspiration
+
+The earlier Mission Control version drew on these 19 public profiles. The After Hours artwork, cassette layouts, keypad puzzle and repository skyline were created for this profile. The original research started with [Awesome GitHub Profile README](https://github.com/abhisheknaiidu/awesome-github-profile-readme).
+
 
 | Profile | Pattern observed | Adaptation |
 |---|---|---|
@@ -27,13 +52,3 @@ This is a distinct, original profile concept, not a copy of any developer's READ
 | [Nate Moore](https://github.com/natemoo-re/natemoo-re) | Values, narrative and selected work | Distinct engineering philosophy |
 | [Christian Petersen](https://github.com/fnky/fnky) | Retro aesthetic and guestbook | Purposeful terminal framing and guestbook issue |
 | [Livio Brunner](https://github.com/BrunnerLivio/BrunnerLivio) | Personal homepage aesthetic and guestbook | Community invitation using a native GitHub issue form |
-
-## How to preview and maintain
-
-- The profile is a normal README: no JavaScript, iframes, third-party embeds, tracking pixels, or external image endpoints.
-- The self-contained SVGs remain readable as static artwork if animation is disabled. Markdown sections carry essential information in readable text.
-- Native details elements provide reveal-on-demand interactions. Issue forms are real GitHub interactions; they do not post anything merely by opening them.
-- The action runs once daily at 04:23 UTC and can also be triggered manually. On the default branch, it regenerates a public-only SVG using GitHub's REST API and commits only a changed asset. The first successful run replaces the initial pending state. It does not count private repos, forks, or this profile repo. No personal token or third-party service is required; default repository workflow permissions must allow contents writes.
-- If Actions is disabled or a fetch fails, the last successful card remains intact. The script can also be run locally with a test fixture.
-- Links to public challenge and guestbook forms target the default branch and work when the new forms are merged and issues are enabled.
-- The previous current-employer claim was retired. The updated copy does not publish private product names, private repository URLs, personal email, contact numbers, salary or employer-internal metrics.
