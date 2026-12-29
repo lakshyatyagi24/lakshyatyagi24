@@ -1,0 +1,33 @@
+name: Refresh public GitHub signal
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mission-control-signal
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/master'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: true
+      - name: Generate public-only telemetry
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_mission_control.py
+      - name: Commit genuine changes only
+        run: |
+          if git diff --quiet -- assets/mission/signal.svg; then
+            echo "No public metadata change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/mission/signal.svg
+          git commit -m "chore: refresh public profile signal"
+          git push

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="254" viewBox="0 0 1120 254" role="img" aria-labelledby="t d">
+<title id="t">From an ambiguous problem to an operated system</title><desc id="d">Four stages: clarify outcomes, design contracts, deliver incrementally, observe and iterate. Feedback returns to the design stage.</desc>
+<defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#496173" stroke-opacity=".16"/></pattern><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8" fill="#74d9cb"/></marker><style>text{font-family:system-ui,-apple-system,Segoe UI,sans-serif}.mono{font-family:ui-monospace,Consolas,monospace}</style></defs>
+<rect width="1120" height="254" rx="20" fill="#101a2d"/><rect width="1120" height="254" rx="20" fill="url(#g)"/><rect x="1" y="1" width="1118" height="252" rx="20" fill="none" stroke="#384a5c"/>
+<text x="28" y="36" fill="#75e2ce" class="mono" font-size="16">SYSTEM DESIGN LOOP</text>
+<g fill="#14243a" stroke="#456471" stroke-width="1.5"><rect x="28" y="60" width="243" height="102" rx="15"/><rect x="301" y="60" width="243" height="102" rx="15"/><rect x="574" y="60" width="243" height="102" rx="15"/><rect x="847" y="60" width="243" height="102" rx="15"/></g>
+<g fill="#e9f5f8" font-size="25" font-weight="700"><text x="47" y="99">Clarify</text><text x="320" y="99">Design</text><text x="593" y="99">Deliver</text><text x="866" y="99">Operate</text></g>
+<g fill="#a9c1ce" font-size="18"><text x="47" y="127">Outcome · constraints</text><text x="320" y="127">Data · APIs · failure</text><text x="593" y="127">Tests · safe rollout</text><text x="866" y="127">Metrics · feedback</text></g>
+<g stroke="#74d9cb" stroke-width="2" marker-end="url(#a)" fill="none"><path d="M272 112H294"/><path d="M545 112H567"/><path d="M818 112H840"/><path d="M968 163V205H422V169"/></g>
+<text x="695" y="229" fill="#75e2ce" class="mono" text-anchor="middle" font-size="16">EVIDENCE BACK INTO DESIGN</text>
+</svg>
