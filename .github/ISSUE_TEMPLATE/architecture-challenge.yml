@@ -1,0 +1,29 @@
+name: Architecture challenge
+description: Discuss an architecture decision or submit your answer to the incident room.
+title: "[Architecture] "
+body:
+  - type: dropdown
+    id: choice
+    attributes:
+      label: Which scenario are you tackling?
+      options:
+        - Traffic spike and downstream rate limits
+        - Stale cache and consistency
+        - Another architecture question
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Your proposed decision
+      description: Explain constraints, trade-offs, failure modes, and how you'd verify the outcome.
+      placeholder: I would start by ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before submitting
+      options:
+        - label: I've removed secrets and confidential details from my public issue.
+          required: true

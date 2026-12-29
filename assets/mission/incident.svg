@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 282" width="1120" height="282" role="img" aria-labelledby="t d">
+<title id="t">Incident room — simulation</title><desc id="d">A simulated service is overloaded. Latency, backlog and rate-limit errors rise; choose a response in the README below.</desc>
+<defs><pattern id="mesh" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#e2e8f0" stroke-opacity=".045"/></pattern><style>text{font-family:ui-monospace,Consolas,monospace}.alarm{animation:blink 2.2s ease-in-out infinite}@keyframes blink{50%{opacity:.42}}@media(prefers-reduced-motion:reduce){.alarm{animation:none}}</style></defs>
+<rect width="1120" height="282" rx="20" fill="#111b2d"/><rect width="1120" height="282" rx="20" fill="url(#mesh)"/><rect x="1" y="1" width="1118" height="280" rx="20" stroke="#445063" fill="none"/>
+<circle class="alarm" cx="42" cy="36" r="7" fill="#fbbf24"/><text x="58" y="43" fill="#fbbf24" font-size="19" font-weight="bold">INCIDENT / P1</text><text x="1092" y="43" text-anchor="end" font-size="15" fill="#b1c1d2">HYPOTHETICAL SCENARIO</text>
+<g fill="#162439" stroke="#40536a"><rect x="28" y="65" width="336" height="164" rx="14"/><rect x="392" y="65" width="336" height="164" rx="14"/><rect x="756" y="65" width="336" height="164" rx="14"/></g>
+<g font-size="17" fill="#bfcddd"><text x="48" y="95">TRAFFIC</text><text x="412" y="95">QUEUE DEPTH</text><text x="776" y="95">DOWNSTREAM</text></g>
+<g font-size="37" font-weight="bold"><text x="48" y="140" fill="#f5e6ac">4×</text><text x="412" y="140" fill="#f5e6ac">RISING</text><text x="776" y="140" fill="#fbbf24">429</text></g>
+<g stroke="#3c5165" fill="none"><path d="M48 210H344M48 171H344M412 210H708M412 171H708M776 210H1072M776 171H1072"/></g>
+<g fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M48 204L88 205 120 200 151 201 184 199 216 175 249 180 280 155 312 159 344 146"/><path d="M412 210L450 208 485 204 518 198 553 187 590 181 627 169 665 160 708 149"/><path d="M776 210L814 210 850 209 887 200 924 169 965 184 1003 155 1040 172 1072 145"/></g>
+<text x="28" y="260" font-size="16" fill="#75e2ce">YOUR CALL: SCALE, SHED LOAD, OR RETRY?</text>
+</svg>
